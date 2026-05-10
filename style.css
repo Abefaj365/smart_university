@@ -1,0 +1,509 @@
+/* =====================================================
+   style.css - Custom Styles
+   Smart University Complaint & Service Request System
+   =====================================================
+   This file contains custom CSS styles that work
+   alongside Bootstrap to give our app a university theme.
+   ===================================================== */
+
+/* ---- Google Font Import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---- CSS Variables (Color Palette) ---- */
+/* We define colors here so we can reuse them easily */
+:root {
+    --primary: #1a56db;         /* Main blue color */
+    --primary-dark: #1040a0;    /* Darker blue for hover */
+    --primary-light: #e8effc;   /* Very light blue for backgrounds */
+    --secondary: #0f3880;       /* Navy blue */
+    --accent: #3b82f6;          /* Bright accent blue */
+    --success: #059669;         /* Green for success/solved */
+    --warning: #d97706;         /* Orange for in-progress */
+    --danger: #dc2626;          /* Red for delete/errors */
+    --pending: #6366f1;         /* Purple for pending */
+    --bg-light: #f1f5f9;        /* Light gray background */
+    --text-dark: #1e293b;       /* Dark text color */
+    --text-muted: #64748b;      /* Gray text for less important info */
+    --white: #ffffff;
+    --border: #e2e8f0;          /* Light border color */
+    --shadow: 0 4px 24px rgba(30, 41, 59, 0.08);  /* Subtle shadow */
+    --shadow-lg: 0 10px 40px rgba(30, 41, 59, 0.12); /* Larger shadow */
+}
+
+/* ---- Global Styles ---- */
+/* These styles apply to the entire page */
+body {
+    font-family: 'Inter', sans-serif;  /* Modern clean font */
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;   /* Full viewport height */
+}
+
+/* ---- Navbar Styles ---- */
+/* The top navigation bar */
+.navbar {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%) !important;
+    box-shadow: var(--shadow);
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand i {
+    margin-right: 8px;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- Hero Section (Landing Page) ---- */
+.hero-section {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 60%, var(--accent) 100%);
+    color: white;
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    animation: heroShimmer 15s ease-in-out infinite;
+    pointer-events: none; /* Allow clicks to pass through to buttons */
+}
+
+.hero-section .btn {
+    position: relative; /* Ensure buttons are above the ::before overlay */
+    z-index: 1;
+}
+
+@keyframes heroShimmer {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(5%, 3%); }
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 32px;
+    position: relative;
+}
+
+/* ---- Feature Cards (Landing Page) ---- */
+.feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+    color: white;
+}
+
+.feature-icon.blue { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.feature-icon.green { background: linear-gradient(135deg, #059669, #34d399); }
+.feature-icon.orange { background: linear-gradient(135deg, #d97706, #fbbf24); }
+.feature-icon.purple { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+
+.feature-card h5 {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+/* ---- Auth Cards (Login & Register) ---- */
+.auth-wrapper {
+    min-height: calc(100vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+}
+
+.auth-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 40px 36px;
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--border);
+}
+
+.auth-card h3 {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--text-dark);
+}
+
+.auth-card .subtitle {
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+}
+
+.auth-card .form-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+/* ---- Buttons ---- */
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(26, 86, 219, 0.3);
+    color: white;
+}
+
+.btn-sm-custom {
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    transition: transform 0.15s ease;
+}
+
+.btn-sm-custom:hover {
+    transform: translateY(-1px);
+}
+
+/* ---- Dashboard Header ---- */
+.dashboard-header {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    color: white;
+    padding: 40px 0 30px;
+    margin-bottom: 32px;
+}
+
+.dashboard-header h2 {
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.dashboard-header p {
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+/* ---- Stats Cards ---- */
+.stat-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+}
+
+.stat-card .stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+}
+
+.stat-card .stat-label {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ---- Content Card ---- */
+.content-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.content-card .card-header-custom {
+    background: var(--white);
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.content-card .card-header-custom h5 {
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--text-dark);
+}
+
+.content-card .card-body {
+    padding: 24px;
+}
+
+/* ---- Tables ---- */
+.table-custom {
+    margin-bottom: 0;
+}
+
+.table-custom thead th {
+    background: var(--primary-light);
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border: none;
+}
+
+.table-custom tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-color: var(--border);
+    font-size: 0.93rem;
+}
+
+.table-custom tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table-custom tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* ---- Status Badges ---- */
+.badge-status {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.badge-pending {
+    background-color: #eef2ff;
+    color: #4f46e5;
+}
+
+.badge-in-progress {
+    background-color: #fffbeb;
+    color: #d97706;
+}
+
+.badge-solved {
+    background-color: #ecfdf5;
+    color: #059669;
+}
+
+/* ---- Alert Messages ---- */
+.alert-custom {
+    border-radius: 12px;
+    border: none;
+    padding: 14px 20px;
+    font-weight: 500;
+    font-size: 0.93rem;
+}
+
+.alert-success-custom {
+    background-color: #ecfdf5;
+    color: #059669;
+    border-left: 4px solid #059669;
+}
+
+.alert-danger-custom {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border-left: 4px solid #dc2626;
+}
+
+/* ---- Form Page Card ---- */
+.form-page-wrapper {
+    padding: 40px 0;
+}
+
+.form-card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 36px;
+    border: 1px solid var(--border);
+}
+
+.form-card h4 {
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-dark);
+}
+
+.form-card .form-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+.form-card .form-control,
+.form-card .form-select {
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    padding: 10px 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-card .form-control:focus,
+.form-card .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+/* ---- Footer ---- */
+.footer {
+    background: var(--secondary);
+    color: rgba(255, 255, 255, 0.7);
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+    font-size: 0.9rem;
+}
+
+/* ---- Empty State ---- */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.4;
+}
+
+.empty-state p {
+    font-size: 1rem;
+}
+
+/* ---- Category Badge ---- */
+.badge-category {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* ---- Responsive Adjustments ---- */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 60px 0 50px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .form-card {
+        padding: 24px 20px;
+    }
+
+    .dashboard-header {
+        padding: 28px 0 20px;
+    }
+
+    .stat-card {
+        margin-bottom: 12px;
+    }
+}
